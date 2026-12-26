@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>પ્રવાસનો ખર્ચ</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a5f7d">
+<link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400;600;800&family=Anek+Devanagari:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e2129);--ink:light-dark(#14303b,#e9f3f5);--soft:light-dark(#4c6670,#a3bcc4);--line:light-dark(#cfdde2,#2b4650);--pane:light-dark(#eaf5f8,#17303a);--blue:light-dark(#0a5f7d,#7fd0ea);--on:light-dark(#fff,#0b2029);--red:light-dark(#b8320f,#ff9c7d);--sky:light-dark(#9ad7ea,#12394a);--hill:light-dark(#5fb0c4,#1b5063);--hill2:light-dark(#2f8aa1,#0f3b4a);--road:light-dark(#37474d,#081519)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Anek Gujarati","Anek Devanagari","Noto Sans Gujarati","Noto Sans Devanagari",sans-serif;overflow-x:clip}
+main,.in{max-width:900px;margin:auto;padding-inline:16px}
+h1,h2,p{margin:0}h2{font-size:24px;line-height:1.2;font-weight:800}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:46px;padding:8px 18px;border:0;border-radius:10px;background:var(--blue);color:var(--on);font-weight:600;cursor:pointer;text-decoration:none;display:inline-grid;place-items:center}
+button.q{background:none;color:var(--blue);padding-inline:10px}button.red{color:var(--red)}
+input,select,textarea{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--soft);border-radius:10px;background:var(--bg)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section{padding-block:30px 6px}.soft{color:var(--soft)}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--sky);position:relative;overflow:hidden;height:330px}
+.hero>svg{position:absolute;inset:auto 0 0;width:100%;height:100%}
+.hero .in{position:relative;padding-top:20px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+#lang{width:auto;flex:none;min-height:44px;font-size:16px;border-color:transparent}
+h1 button{all:unset;cursor:pointer;font-size:clamp(28px,7vw,42px);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+h1 button:focus-visible{outline:3px solid var(--red)}
+.stone{position:absolute;left:50%;bottom:22px;width:216px;translate:-50%;text-align:center;color:#1b1b1b;border-radius:108px 108px 6px 6px;overflow:hidden;background:#fff;box-shadow:14px 6px 0 #0003}
+.stone b{display:block;background:#ffc928;padding:26px 0 8px;font-size:18px;font-weight:600}
+.stone strong{display:block;font-size:32px;line-height:1.1;padding:14px 6px 0;overflow-wrap:anywhere}.stone span{display:block;padding:2px 0 14px;font-size:15px}
+#note{background:var(--pane);padding:10px 0;font-size:15px}
+</style>
+<header class="hero"><svg viewBox="0 0 900 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="700" cy="92" r="34" fill="#ffe9a3"/>
+<path d="M-400 240Q-200 120 0 200T260 150T520 200T760 130T1300 230V330H-400Z" fill="var(--hill)"/>
+<path d="M-400 270Q-100 190 180 245T620 225T1300 260V330H-400Z" fill="var(--hill2)"/>
+<path d="M-400 288H1300V330H-400Z" fill="var(--road)"/><path d="M-400 312H1300" stroke="#fff" stroke-width="4" stroke-dasharray="44 34"/></svg>
+<div class="in"><h1><button id="trip" title="નામ બદલો">આપણો પ્રવાસ</button></h1><select id="lang" aria-label="ભાષા"><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option><option value="en">English</option></select></div>
+<div class="stone"><b>કુલ ખર્ચ</b><strong id="total">₹0</strong><span id="per">members ઉમેરો</span></div></header>
+<div id="note" role="status" hidden><div class="in"></div></div>
+<style>
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>input{flex:1 1 170px}#mpass{flex-basis:260px}
+#people{list-style:none;margin:16px 0 0;padding:0}
+#people li{border-top:1px solid var(--line);padding:12px 0}
+#people button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%}
+#people button:focus-visible{outline:3px solid var(--red)}
+#people button>:nth-child(2),#people button>:last-child{text-align:right}#settle .q{padding-left:0}
+#people b{font-size:19px;overflow-wrap:anywhere}#people i{font-style:normal;grid-column:1/-1;height:8px;border-radius:4px;background:var(--pane);overflow:hidden}
+#people i u{display:block;height:100%;background:var(--blue)}.get{color:var(--blue);font-weight:600}.give{color:var(--red);font-weight:600}
+</style>
+<style>#setup{display:none}.new #setup{display:block}.new #app,.new .stone{display:none}.new .hero{height:150px}
+#setup ol{list-style:none;margin:20px 0 0;padding:0;counter-reset:n}#setup li{counter-increment:n;position:relative;padding:0 0 24px 52px}
+#setup li::before{content:counter(n);position:absolute;left:0;top:-3px;width:36px;height:36px;border-radius:50%;background:#ffc928;color:#1b1b1b;font-weight:800;display:grid;place-items:center}
+#setup li:not(:last-child)::after{content:"";position:absolute;left:17px;top:39px;bottom:7px;width:2px;background:var(--line)}
+#setup h3{margin:0 0 4px;font-size:19px;line-height:1.3}#setup li>.btn,#setup li>button{margin-top:10px}#setup form{display:grid;gap:12px;margin-top:10px}#setup label{display:grid;gap:4px}#setup form button{justify-self:start}</style>
+<main id="setup"><section><h2>નવું group બનાવો</h2><p class="soft" style="margin-top:6px">તમારા group નો હિસાબ તમારી પોતાની Google Sheet માં, તમારા Google Drive માં રહેશે. Setup એક જ વાર કરવાનું છે. Computer પર સહેલું પડશે.</p><ol>
+<li><h3>Google Sheet બનાવો</h3><p>નીચેનું બટન દબાવો. નવી Sheet ખૂલે એટલે એને કોઈ નામ આપો.</p><a class="btn" href="https://sheets.new" target="_blank" rel="noopener">નવી Sheet ખોલો</a></li>
+<li><h3>Code મૂકો</h3><p>પહેલા code copy કરો. પછી Sheet માં Extensions → Apps Script ખોલો, ત્યાંનું બધું લખાણ ભૂંસીને paste કરો અને Save (Ctrl+S) કરો.</p><button id="scode">Code copy કરો</button><textarea id="sbox" readonly hidden aria-label="Code" style="margin-top:10px"></textarea></li>
+<li><h3>Deploy કરો</h3><p>Deploy → New deployment દબાવો. ⚙ માંથી Web app પસંદ કરો. Execute as: Me અને Who has access: Anyone રાખો, પછી Deploy દબાવો.</p></li>
+<li><h3>મંજૂરી આપો</h3><p>Authorize access દબાવીને તમારું account પસંદ કરો. “Google hasn’t verified this app” આવે તો Advanced → Go to… → Allow. આ code તમારો જ છે અને ફક્ત આ એક Sheet ખોલી શકે છે.</p></li>
+<li><h3>Link અહીં મૂકો</h3><p>છેલ્લે મળેલી Web app URL copy કરીને અહીં paste કરો અને તમારો PIN રાખો.</p>
+<form id="sf" novalidate><label>Web app URL<input id="surl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label><label><span>PIN (ઓછામાં ઓછા 6 અક્ષર)</span><input id="spin" autocomplete="off" maxlength="60"></label><p class="soft">PIN ફક્ત તમારી પાસે રાખો. પ્રવાસ delete કરવા, backup પાછું લાવવા અને ભૂલાયેલો password બદલવા એ જોઈશે.</p><p class="err" role="alert"></p><button id="sgo">Group શરૂ કરો</button></form></li></ol></section></main>
+<main id="app">
+<section><h2>કોણે કેટલા આપ્યા</h2>
+<ul id="people"></ul>
+<form id="addm" class="row" style="margin-top:12px"><input id="mname" maxlength="40" autocomplete="off" aria-label="Member નું નામ" placeholder="Member નું નામ"><input id="mpass" maxlength="40" autocomplete="off" aria-label="Password" placeholder="Password (ઓછામાં ઓછા 4 અક્ષર)"><button>Member ઉમેરો</button><p class="soft" style="font-size:15px">દરેક member નો password અલગ રાખો અને એને જ કહો. એના નામે ખર્ચ નાખવા એ જોઈશે.</p></form></section>
+<style>#settle{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+#settle li{background:var(--pane);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}#settle b{overflow-wrap:anywhere}#settle strong{font-size:22px}</style>
+<section id="ssec" hidden><h2>કોને કેટલા આપવાના</h2><ul id="settle"></ul></section>
+<style>#list{list-style:none;margin:8px 0 0;padding:0}#list li{border-top:1px solid var(--line)}
+#list button{all:unset;cursor:pointer;width:100%;padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}#list button:focus-visible{outline:3px solid var(--red)}#list b,#list span{overflow-wrap:anywhere}#list strong{font-size:19px}#list span{grid-column:1/-1;font-size:15px;color:var(--soft)}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.head select{width:auto;max-width:100%}
+#fab{position:sticky;bottom:0;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:var(--bg);margin-top:16px}#fab button{width:100%;min-height:54px;font-size:19px}#trips{list-style:none;margin:10px 0 0;padding:0}#trips li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line)}
+#trips button[data-t]{all:unset;cursor:pointer;flex:1;min-width:0;padding:12px 0;overflow-wrap:anywhere}#trips button[data-t]:focus-visible{outline:3px solid var(--red)}#glist{list-style:none;margin:10px 0 0;padding:0}#glist li{border-top:1px solid var(--line);padding:10px 0}#trips b,#glist b{display:block;overflow-wrap:anywhere}#glist span,#trips span{font-size:15px;color:var(--soft)}</style>
+<section id="lsec" hidden><div class="head"><h2>બધો ખર્ચ</h2><select id="filter" aria-label="કોનો ખર્ચ જોવો"></select></div><ul id="list"></ul></section>
+<section id="shsec"><h2>હિસાબ મોકલો</h2><p class="soft" style="margin:6px 0 14px">આ પ્રવાસનો પૂરો હિસાબ table વાળી PDF માં મોકલો.</p>
+<div class="row"><button id="send">હિસાબ મોકલો</button></div></section>
+<section id="tsec"><div class="head"><h2>મારા પ્રવાસ</h2><button id="fresh">+ નવો પ્રવાસ</button></div><p class="soft" style="margin-top:6px">હિસાબ બધા members ને આપોઆપ દેખાય છે. Delete કરવા PIN જોઈશે.</p><ul id="trips"></ul>
+<p class="soft" style="margin:16px 0 8px">Backup file phone ના Downloads માં save થાય છે. ખર્ચ નાખ્યા પછી નવું backup લેતા રહો.</p>
+<div class="row"><button id="bak">Backup save કરો</button><button id="res" class="q">Backup પાછું લાવો</button><input id="rfile" type="file" accept=".json,application/json" hidden></div></section>
+<section id="lksec"><h2>Group ની link</h2><p class="soft" style="margin:6px 0 14px">Members ને આ link મોકલો. જેની પાસે link હોય એ હિસાબ જોઈ શકે, એટલે ફક્ત group માં જ મોકલો.</p><input id="glink" readonly aria-label="Group ની link" style="margin-bottom:10px"><div class="row"><button id="gcopy">Link copy કરો</button><a id="gwa" class="btn" target="_blank" rel="noopener">WhatsApp પર મોકલો</a><a href="#new" style="color:var(--blue);padding:10px">નવું group બનાવો</a></div></section>
+<section id="gsec" hidden><h2>નામ બદલ્યાનો log</h2><p id="ghelp" class="soft" style="margin-top:6px"></p><ul id="glist"></ul><button id="gall" class="q" style="padding-left:0" hidden>બધું બતાવો</button></section>
+<div id="fab" hidden><button id="adde">ખર્ચ ઉમેરો</button></div>
+<p class="soft" style="padding:18px 0;font-size:14px">Trip Kharch Drive V1.0</p>
+</main>
+<style>
+dialog{width:min(520px,calc(100vw - 24px));max-height:92dvh;overflow:auto;border:0;border-radius:16px;padding:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}
+dialog form{display:grid;gap:12px}dialog label{display:grid;gap:4px}.err{color:var(--red);font-weight:600}.err:empty{display:none}
+fieldset{border:0;padding:0;margin:0}legend{padding:0 0 6px}#who label{display:inline-flex;gap:8px;align-items:center;min-height:44px;margin-right:16px}#who input{width:22px;min-height:22px;accent-color:var(--blue)}
+textarea{min-height:110px;font-size:16px}
+#toast{position:fixed;inset:auto 12px 84px;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:5}#toast button{background:none;color:inherit;text-decoration:underline;padding:0 6px}
+</style>
+<dialog id="ed" aria-labelledby="edt"><form id="ef" novalidate><h2 id="edt">ખર્ચ ઉમેરો</h2>
+<label>કોણે આપ્યા<select id="epay"></select></label>
+<label>રકમ (₹)<input id="eamt" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+<label>શેના માટે<input id="enote" maxlength="80" autocomplete="off" placeholder="જેમ કે જમવાનું, petrol, hotel"></label>
+<label>તારીખ<input id="edate" type="date"></label>
+<fieldset id="who"><legend>કોના વચ્ચે ભાગ પાડવો</legend><div></div></fieldset>
+<p class="err" role="alert"></p><div class="row"><button>Save કરો</button><button type="button" class="q" data-x>રહેવા દો</button><button type="button" id="edel" class="q red">Delete</button></div></form></dialog>
+<dialog id="md" aria-labelledby="mdt"><form id="mf" novalidate><h2 id="mdt">Member</h2><label><span id="mlab">નામ</span><input id="mn" maxlength="40" autocomplete="off"></label>
+<p class="err" role="alert"></p><div class="row"><button>Save કરો</button><button type="button" class="q" data-x>રહેવા દો</button><button type="button" id="mdel" class="q red">Delete</button><button type="button" id="mpw" class="q">Password બદલો</button></div></form></dialog>
+<dialog id="sd" aria-labelledby="sdt"><form method="dialog"><h2 id="sdt">હિસાબ મોકલો</h2><textarea id="stext" readonly aria-label="મોકલવાનો message"></textarea>
+<div class="row"><button type="button" id="pshare">PDF મોકલો</button><button type="button" id="psave" class="q">PDF save કરો</button></div><p class="soft">ફક્ત લખાણ મોકલવું હોય તો:</p>
+<div class="row"><a id="wa" class="btn" target="_blank" rel="noopener">WhatsApp પર મોકલો</a><button type="button" id="copy" class="q">Copy કરો</button><button class="q">બંધ કરો</button></div></form></dialog>
+<dialog id="nd" aria-labelledby="ndt"><form id="nf" novalidate><h2 id="ndt">નવો પ્રવાસ</h2><p class="soft">જૂના પ્રવાસનો હિસાબ “મારા પ્રવાસ” માં સચવાયેલો રહેશે.</p><label>પ્રવાસનું નામ<input id="nname" maxlength="40" autocomplete="off" placeholder="જેમ કે ગોવા 2027"></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="nsame" style="width:22px;min-height:22px">હાલના members સાથે રાખો</label><p class="err" role="alert"></p><div class="row"><button>શરૂ કરો</button><button type="button" class="q" data-x>રહેવા દો</button></div></form></dialog>
+<dialog id="pd" aria-labelledby="pdt"><form id="pf" novalidate><h2 id="pdt"></h2><p id="ptext"></p><label>PIN<input id="ppin" type="password" autocomplete="off" maxlength="60"></label><label>Password<input id="ppw" type="password" autocomplete="off" maxlength="40"></label><p class="err" role="alert"></p><div class="row"><button id="pgo"></button><button type="button" class="q" data-x>રહેવા દો</button></div></form></dialog>
+<dialog id="xd" aria-labelledby="xdt"><form id="xf" novalidate><h2 id="xdt">પ્રવાસ delete કરવો છે?</h2><p id="xtext"></p><label>PIN<input id="xpin" type="password" autocomplete="off" maxlength="60"></label><p class="err" role="alert"></p><div class="row"><button>હા, delete કરો</button><button type="button" class="q" data-x>રહેવા દો</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>પાછું લાવો</button></div>
+<script src="words.js?v=d1.0"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const code=(()=>{const ok=/^[\w-]{30,120}$/,h=location.hash.slice(1);
+  if(h==='new')return '';
+  if(ok.test(h)){try{localStorage.setItem('trip-expense-drive-code',h)}catch(e){}return h}
+  let c='';try{c=localStorage.getItem('trip-expense-drive-code')||''}catch(e){}
+  if(ok.test(c)){history.replaceState(null,'','#'+c);return c}return ''})();
+addEventListener('hashchange',()=>{if(location.hash.slice(1)!==code)location.reload()});
+const HOST='https://script.google.com/macros/s/',FB=HOST+code+'/exec',KEY='trip-expense-drive-'+code.slice(-16),norm=s=>s.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
+/* Gujarati is the source text. Each entry gives its Hindi and English; {0} and {1} are filled in. */
+let lang='gu';
+const T=(k,...a)=>(lang==='gu'?k:WORDS[k]?.[lang==='hi'?0:1]??k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const LOCALE=()=>lang+'-IN';
+const fixed=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(WORDS[k]&&!n.parentElement.closest('script,style,#lang'))fixed.push(()=>{n.data=T(k)})}
+  for(const e of document.querySelectorAll('[placeholder],[aria-label],[title]'))for(const at of['placeholder','aria-label','title']){const k=e.getAttribute(at);if(WORDS[k])fixed.push(()=>e.setAttribute(at,T(k)))}}
+let R={},D={cur:'',trips:{}},filter='',editing=null,doomed='',ready=false;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const rs=p=>'₹'+(p/100).toLocaleString('en-IN',{minimumFractionDigits:p%100?2:0,maximumFractionDigits:2});
+const day=s=>{const [y,m,d]=s.split('-');return new Date(y,m-1,d).toLocaleDateString(LOCALE(),{day:'numeric',month:'short'})};
+function money(s){s=s.replace(/[૦-૯]/g,c=>c.charCodeAt()-0xAE6).replace(/[,₹\s]/g,'');return /^\d{1,8}(\.\d{1,2})?$/.test(s)?Math.round(+s*100):0}
+
+/* Records: m member, e expense, p repayment, t trip name. Newer t (time) wins; d marks deleted. */
+const ID=/^[a-z0-9]{1,24}$/;
+function clean(r){
+  if(!r||!ID.test(r.id)||!Number.isSafeInteger(r.t))return null;
+  const o={id:r.id,k:r.k,t:r.t},str=(v,n)=>typeof v==='string'?v.slice(0,n):'',amt=v=>Number.isSafeInteger(v)&&v>0&&v<=9999999999;
+  if(r.d)o.d=1;
+  if(r.k==='m'||r.k==='t'){if(r.k==='m'&&r.pw)o.pw=1;o.name=str(r.name,40);return o.name?o:null}
+  if(!amt(r.amt)||!/^\d{4}-\d\d-\d\d$/.test(r.date))return null;
+  o.amt=r.amt;o.date=r.date;
+  if(r.k==='e'){if(!ID.test(r.who)||!Array.isArray(r.for)||!r.for.length||!r.for.every(x=>typeof x==='string'&&ID.test(x)))return null;o.who=r.who;o.for=r.for.slice(0,200);o.note=str(r.note,80);return o}
+  if(r.k==='p'){if(!ID.test(r.from)||!ID.test(r.to))return null;o.from=r.from;o.to=r.to;return o}
+  return null}
+const newer=(a,b)=>!b||a.t>b.t||a.t===b.t&&JSON.stringify(a)>JSON.stringify(b);
+
+function calc(recs){
+  const all=Object.values(recs),act=all.filter(r=>!r.d&&(r.k==='e'||r.k==='p')),used=new Set(act.flatMap(r=>r.k==='e'?[r.who,...r.for]:[r.from,r.to]));
+  // Without passwords, the same name added on two phones counts as one person.
+  const canon={},byName={},M=[];
+  for(const m of all.filter(r=>r.k==='m'&&(!r.d||used.has(r.id))).sort((a,b)=>a.id<b.id?-1:1)){
+    const n=norm(m.name);if(byName[n]&&!m.pw)canon[m.id]=byName[n];else{canon[m.id]=m.id;if(!m.pw)byName[n]=m.id;M.push({id:m.id,name:m.name,pw:m.pw,paid:0,share:0,bal:0})}}
+  for(const x of used)if(!canon[x]){canon[x]=x;M.push({id:x,name:'?',paid:0,share:0,bal:0})}
+  const by=Object.fromEntries(M.map(m=>[m.id,m]));let total=0;
+  for(const r of act){
+    if(r.k==='p'){by[canon[r.from]].bal+=r.amt;by[canon[r.to]].bal-=r.amt;continue}
+    const f=[...new Set(r.for.map(x=>canon[x]))].sort(),q=Math.floor(r.amt/f.length),rem=r.amt%f.length;
+    total+=r.amt;const w=by[canon[r.who]];w.paid+=r.amt;w.bal+=r.amt;
+    f.forEach((x,i)=>{const s=q+(i<rem?1:0);by[x].share+=s;by[x].bal-=s})}
+  const plus=M.filter(m=>m.bal>0).map(m=>({id:m.id,v:m.bal})),minus=M.filter(m=>m.bal<0).map(m=>({id:m.id,v:-m.bal})),S=[];
+  const top=a=>a.sort((x,y)=>y.v-x.v||(x.id<y.id?-1:1))[0];
+  while(plus.length&&minus.length){const a=top(minus),b=top(plus),v=Math.min(a.v,b.v);S.push({from:a.id,to:b.id,amt:v});a.v-=v;b.v-=v;if(!a.v)minus.shift();if(!b.v)plus.shift()}
+  return{M,by,canon,total,S,act}}
+
+let C=calc(R);
+const nm=i=>C.by[C.canon[i]]?.name??'?';
+function draw(){
+  C=calc(R);const {M,S,act,total}=C,max=Math.max(1,...M.map(m=>m.paid)),ex=act.filter(r=>r.k==='e');
+  const trip=R.trip&&!R.trip.d?R.trip.name:T('આપણો પ્રવાસ');$('trip').textContent=trip;
+  $('total').textContent=rs(total);$('per').textContent=M.length?T('{0} members · {1} ખર્ચ',M.length,ex.length):T('members ઉમેરો');
+  $('people').innerHTML=M.map(m=>`<li><button data-m="${esc(m.id)}"><b>${esc(m.name)}</b><b>${rs(m.paid)}</b><i><u style="width:${m.paid/max*100}%"></u></i><span class="soft">${T('ભાગે આવ્યા {0}',rs(m.share))}</span><span class="${m.bal>0?'get':m.bal<0?'give':'soft'}">${m.bal>0?T('લેવાના {0}',rs(m.bal)):m.bal<0?T('આપવાના {0}',rs(-m.bal)):T('હિસાબ સરખો')}</span></button></li>`).join('')||`<li class="soft">${T('પ્રવાસમાં કોણ કોણ છે? નામ લખીને એક પછી એક ઉમેરો.')}</li>`;
+  $('ssec').hidden=!act.length;
+  $('settle').innerHTML=S.map((s,i)=>`<li><span>${T('<b>{0}</b> એ <b>{1}</b> ને આપવાના',esc(nm(s.from)),esc(nm(s.to)))}</span><strong>${rs(s.amt)}</strong><button class="q" data-p="${i}">${T('આપી દીધા')}</button></li>`).join('')||`<li>${T('બધાનો હિસાબ સરખો છે. કોઈએ કંઈ આપવાનું નથી.')}</li>`;
+  $('lsec').hidden=!act.length;if(!C.by[filter])filter='';
+  $('filter').innerHTML=`<option value="">${T('બધાનો ખર્ચ')}</option>`+M.map(m=>`<option value="${esc(m.id)}"${m.id===filter?' selected':''}>${esc(m.name)}</option>`).join('');
+  $('list').innerHTML=act.filter(r=>!filter||C.canon[r.k==='e'?r.who:r.from]===filter).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.t-a.t).map(r=>r.k==='e'
+    ?`<li><button data-e="${esc(r.id)}"><b>${esc(r.note||T('ખર્ચ'))}</b><strong>${rs(r.amt)}</strong><span>${T('{0} એ આપ્યા · {1} · {2}',esc(nm(r.who)),esc(day(r.date)),new Set(r.for.map(x=>C.canon[x])).size===M.length?T('બધા વચ્ચે'):T('{0} વચ્ચે',esc([...new Set(r.for.map(nm))].join(', '))))}</span></button></li>`
+    :`<li><button data-e="${esc(r.id)}"><b>${T('હિસાબ ચૂકવ્યો')}</b><strong>${rs(r.amt)}</strong><span>${T('{0} એ {1} ને આપ્યા · {2}',esc(nm(r.from)),esc(nm(r.to)),esc(day(r.date)))}</span></button></li>`).join('')||`<li class="soft" style="padding:12px 0">${T('આ member એ હજી કોઈ ખર્ચ નાખ્યો નથી.')}</li>`;
+  $('fab').hidden=!M.length;drawTrips();drawLog()}
+let allLog=false;
+function drawLog(){const l=D.trips[D.cur]?.log||[];$('gsec').hidden=!l.length;$('ghelp').textContent=T('કુલ {0} વાર નામ બદલાયું છે. આ log કોઈ બદલી કે ભૂંસી શકતું નથી.',l.length);
+  $('glist').innerHTML=l.slice(0,allLog?l.length:10).map(x=>`<li><b>${esc(x.from)} → ${esc(x.to)}</b><span>${esc(T(x.a==='name'?'Member નું નામ બદલ્યું · {0}':'ખર્ચમાં નામ બદલ્યું · {0}',new Date(x.at).toLocaleString(LOCALE(),{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})))}</span></li>`).join('');
+  $('gall').hidden=allLog||l.length<=10}
+const tripName=r=>r.trip&&!r.trip.d?r.trip.name:T('આપણો પ્રવાસ');
+function drawTrips(){
+  $('trips').innerHTML=Object.entries(D.trips).sort((a,b)=>b[1].at-a[1].at).map(([id,t])=>{const r=id===D.cur?R:t.R,c=calc(r);
+    return `<li><button data-t="${esc(id)}"${id===D.cur?' aria-current="true"':''}><b>${esc(tripName(r))}${id===D.cur?' ✓':''}</b><span>${esc(new Date(t.at).toLocaleDateString(LOCALE(),{day:'numeric',month:'short',year:'numeric'}))} · ${rs(c.total)} · ${T('{0} members · {1} ખર્ચ',c.M.length,c.act.filter(q=>q.k==='e').length)}</span></button>${Object.keys(r).length?`<button class="q red" data-del="${esc(id)}">${T('Delete')}</button>`:''}</li>`}).join('')}
+
+let said='';function note(s){said=s;$('note').hidden=!s;$('note').firstElementChild.textContent=s?T(s):''}
+let tt;function toast(s,undo){const t=$('toast');t.firstElementChild.textContent=T(s);const b=t.lastElementChild;b.textContent=T('પાછું લાવો');b.hidden=!undo;b.onclick=()=>{t.hidden=true;undo&&undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?8000:4500)}
+const at=id=>id==='main'?'items':'t/'+id+'/items',logAt=id=>id==='main'?'log':'t/'+id+'/log';
+/* A log entry. The Sheet's code stamps the time, and lets entries be added but never changed. */
+const logged=(m,a,from,to,key=uid())=>({[logAt(D.cur)+'/'+key]:{m,a,from,to,at:{'.sv':'timestamp'}}});
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+/* The group's Google Sheet answers through its own web app. A change is sent as one patch: all of it is saved, or none. */
+let seen=-1;
+async function ask(body,url=FB){const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);
+  try{const x=await fetch(body?url:url+'?v='+seen+'&n='+Date.now(),{method:body?'POST':'GET',credentials:'omit',body:body&&JSON.stringify(body),signal:c.signal}),r=await x.json();if(r.app!=='trip-kharch')throw new Error('other');return r}finally{clearTimeout(t)}}
+function take(r){if(!r.data||r.v<seen)return;seen=r.v;first=r.data.items||{};rest=r.data.t||{};logs=r.data.log||{};state.a='ok';told();merge()}
+async function call(body){const r=await ask({patch:body});if(!r.ok)throw new Error(r.error==='denied'?'401':r.error);take(r)}
+const refused=e=>/^40[013]$/.test(e.message);
+const put=(...rs)=>save(rs);
+/* keys: the members whose password allows this change. The Sheet's code checks each one. */
+async function save(rs,keys={},more={}){
+  if(!ready){toast('હજી જોડાઈ રહ્યું છે. થોડી વારમાં ફરી પ્રયત્ન કરો.');return false}
+  const box=R,old=rs.map(r=>box[r.id]),body={...more};for(const [i,k] of Object.entries(keys))if(k)body['proof/'+i]=k+':'+uid();rs.forEach(r=>{box[r.id]=r;body[at(D.cur)+'/'+r.id]=r});draw();
+  try{await call(body);return true}
+  catch(e){rs.forEach((r,i)=>{if(box[r.id]===r){if(old[i])box[r.id]=old[i];else delete box[r.id]}});draw();
+    if(refused(e)&&Object.values(keys).some(Boolean)){for(const i of Object.keys(keys)){delete held[i];for(const t of Object.keys(mine))if(mine[t].id===i)delete mine[t]}toast('Save થયું નહીં. નામ પસંદ કરીને password ફરી નાખો.')}
+    else toast(refused(e)?'Google Sheet એ ના પાડી. Page refresh કરીને ફરી પ્રયત્ન કરો.':'Save થયું નહીં. Internet જુઓ અને ફરી પ્રયત્ન કરો.');return false}}
+const stamp=r=>({...r,t:Math.max(Date.now(),(R[r.id]?.t||0)+1)});
+function remove(r,msg,keys){const back={...r};delete back.d;save([stamp({...r,d:1})],keys).then(ok=>ok&&toast(msg,()=>save([stamp(back)],keys)))}
+/* SHA-256, because crypto.subtle is missing where a phone opens the file from its downloads. */
+function sha(text){const K=[],H=[],b=[...new TextEncoder().encode(text)],n=b.length*8,rot=(x,k)=>x>>>k|x<<32-k;
+  for(let p=2;K.length<64;p++){let ok=true;for(let i=2;i*i<=p;i++)if(p%i===0){ok=false;break}if(!ok)continue;const f=x=>(x-Math.floor(x))*4294967296|0;if(H.length<8)H.push(f(Math.sqrt(p)));K.push(f(Math.cbrt(p)))}
+  b.push(128);while(b.length%64!==56)b.push(0);for(let i=7;i>=0;i--)b.push(i>3?0:n>>>i*8&255);
+  for(let o=0;o<b.length;o+=64){const w=[];for(let i=0;i<64;i++){if(i<16){w[i]=b[o+i*4]<<24|b[o+i*4+1]<<16|b[o+i*4+2]<<8|b[o+i*4+3];continue}
+      const x=w[i-15],y=w[i-2];w[i]=w[i-16]+(rot(x,7)^rot(x,18)^x>>>3)+w[i-7]+(rot(y,17)^rot(y,19)^y>>>10)|0}
+    let [a,c,d,e,f,g,h,k]=H;for(let i=0;i<64;i++){const t=k+(rot(f,6)^rot(f,11)^rot(f,25))+(f&g^~f&h)+K[i]+w[i]|0,u=(rot(a,2)^rot(a,13)^rot(a,22))+(a&c^a&d^c&d)|0;k=h;h=g;g=f;f=e+t|0;e=d;d=c;c=a;a=t+u|0}
+    [a,c,d,e,f,g,h,k].forEach((v,i)=>H[i]=H[i]+v|0)}
+  return H.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')}
+const lockOf=(id,pw)=>sha(id+':'+pw);
+/* mine: per trip, the member this phone is signed in as. held: passwords proved while a dialog is open. made: ones set here. */
+let mine={},held={};const made={};
+const signed=()=>{const m=mine[D.cur];return m&&C.by[m.id]?.pw?m:Object.values(mine).find(x=>C.by[x.id]?.pw)||null};
+function signIn(id,key){mine[D.cur]={id,key};try{localStorage.setItem(KEY+'-me',JSON.stringify(mine))}catch(e){}}
+const weak=pw=>pw.length<4?'Password ઓછામાં ઓછા 4 અક્ષરનો રાખો.':Object.entries(made).some(([i,k])=>lockOf(i,pw)===k)?'આ password બીજા member નો છે. અલગ રાખો.':'';
+/* One dialog for every password or PIN. run returns a message to show, or nothing when done. */
+let last;
+function box(title,text,{pin,pw,fresh},go,run){const d=$('pd');$('pdt').textContent=T(title);$('ptext').textContent=text;$('pgo').textContent=T(go);err(d,'');
+  $('ppin').value=$('ppw').value='';$('ppin').parentElement.hidden=!pin;$('ppw').parentElement.hidden=!pw;$('ppw').type=fresh?'text':'password';
+  // The close event can come late, even after the next question is open, so an answer never waits for it.
+  last?.(false);return new Promise(done=>{last=done;d.onclose=()=>{if(!d.open){$('ppin').value=$('ppw').value='';done(false)}};
+    $('pf').onsubmit=async e=>{e.preventDefault();const a=$('ppin').value.trim(),b=$('ppw').value.trim();
+      if(pin&&!a)return err(d,'PIN લખો.');const w=fresh&&weak(b);if(w)return err(d,w);if(!ready)return err(d,'હજી જોડાઈ રહ્યું છે. થોડી વારમાં ફરી પ્રયત્ન કરો.');
+      $('pgo').disabled=true;let bad;try{bad=await run(a,b)}finally{$('pgo').disabled=false}
+      if(bad)return err(d,bad);done(true);d.close()};
+    d.showModal();$(pin?'ppin':'ppw').focus()})}
+/* The key of a member, asking for the password if this phone has not proved it. null means it was not given. */
+async function need(id,always,more={}){
+  if(!always){if(held[id])return held[id];const c=signed();if(c&&c.id===id)return held[id]=c.key}
+  const m=C.by[id];if(!m||!R[id])return '';
+  let key='';const ok=m.pw
+    ?await box('Password નાખો',T('{0} નો password નાખો.',m.name),{pw:1},'આગળ વધો',async(p,w)=>{key=lockOf(id,w);try{await call({['proof/'+id]:key+':'+uid(),...more})}catch(e){return refused(e)?'Password ખોટો છે.':'Internet જુઓ અને ફરી પ્રયત્ન કરો.'}})
+    :await box('નવો password રાખો',T('{0} નો password હજી નથી. નવો password રાખો.',m.name),{pw:1,fresh:1},'Save કરો',async(p,w)=>{key=lockOf(id,w);if(!await save([stamp({...R[id],pw:1})],{},{['keys/'+id]:key,...more}))return 'Save થયું નહીં. ફરી પ્રયત્ન કરો.';made[id]=key});
+  return ok?held[id]=key:null}
+
+const err=(d,s)=>{d.querySelector('.err').textContent=s&&T(s)};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+const clash=(n,id)=>C.M.some(m=>m.id!==id&&norm(m.name)===norm(n));
+$('addm').onsubmit=async e=>{e.preventDefault();const n=$('mname').value.trim().replace(/\s+/g,' ');if(!n)return $('mname').focus();
+  if(clash(n))return toast('આ નામ પહેલેથી છે. અટક અથવા બીજું નામ ઉમેરો.');
+  const pw=$('mpass').value.trim(),w=weak(pw);if(w){toast(w);return $('mpass').focus()}
+  const id=uid(),key=lockOf(id,pw);
+  if(await save([stamp({id,k:'m',name:n,pw:1})],{},{['keys/'+id]:key})){made[id]=key;if(!signed())signIn(id,key);$('mname').value=$('mpass').value='';$('mname').focus()}};
+async function openExp(id){
+  const r=id&&R[id];if(id&&(!r||r.d))return;editing=id||null;
+  if(r&&r.k==='p'){remove(r,'ચૂકવણીની નોંધ કાઢી નાખી.');return}
+  held={};const who=signed();if(who)held[who.id]=who.key;
+  if(r&&await need(C.canon[r.who])===null)return;
+  const v=(r?{pay:C.canon[r.who],amt:String(r.amt/100),note:r.note,date:r.date,for:r.for.map(x=>C.canon[x])}:{pay:who?who.id:'',amt:'',note:'',date:today(),for:C.M.map(m=>m.id)});
+  $('edt').textContent=T(r?'ખર્ચ બદલો':'ખર્ચ ઉમેરો');$('edel').hidden=!r;err($('ed'),'');
+  $('epay').innerHTML=`<option value="" disabled>${T('નામ પસંદ કરો')}</option>`+C.M.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');$('epay').value=payer=v.pay;
+  $('eamt').value=v.amt;$('enote').value=v.note;$('edate').value=v.date;
+  $('who').lastElementChild.innerHTML=C.M.map(m=>`<label><input type="checkbox" value="${esc(m.id)}"${v.for.includes(m.id)?' checked':''}>${esc(m.name)}</label>`).join('');
+  $('ed').showModal();if(!r)$('eamt').focus()}
+let payer='';
+$('epay').onchange=async()=>{const to=$('epay').value;$('epay').value=payer;if(to!==payer&&await need(to,true,payer&&R[to]?logged(to,'pay',nm(payer),nm(to)):{})!==null)$('epay').value=payer=to};
+const picked=()=>[...$('who').querySelectorAll(':checked')].map(x=>x.value);
+$('adde').onclick=()=>openExp();
+$('ef').onsubmit=async e=>{e.preventDefault();const a=money($('eamt').value),f=picked(),d=$('ed');
+  if(!a){err(d,'સાચી રકમ લખો, જેમ કે 450 અથવા 99.50.');return $('eamt').focus()}
+  if(!f.length)return err(d,'ઓછામાં ઓછા એક member પસંદ કરો.');
+  if(!payer)return err(d,'કોણે આપ્યા એ પસંદ કરો.');
+  const r={id:editing||uid(),k:'e',who:payer,amt:a,note:$('enote').value.trim(),date:$('edate').value||today(),for:f};
+  const keys={[payer]:held[payer]};if(editing)keys[R[editing].who]=held[R[editing].who];
+  if(await save([stamp(r)],keys)){if(held[payer])signIn(payer,held[payer]);d.close()}
+  else{err(d,'Save થયું નહીં. ફરી પ્રયત્ન કરો.');if(!held[payer])$('epay').value=payer=''}};
+$('edel').onclick=()=>{$('ed').close();const r=R[editing];remove(r,'ખર્ચ delete થયો.',{[r.who]:held[r.who]})};
+$('list').onclick=e=>{const b=e.target.closest('[data-e]');if(b)openExp(b.dataset.e)};
+$('filter').onchange=e=>{filter=e.target.value;draw()};
+$('settle').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const s=C.S[b.dataset.p],r=stamp({id:uid(),k:'p',from:s.from,to:s.to,amt:s.amt,date:today()});put(r).then(ok=>ok&&toast('ચૂકવણી નોંધાઈ.',()=>put(stamp({...r,d:1}))))};
+function openName(id){held={};editing=id;const t=id==='trip';$('mdt').textContent=T(t?'પ્રવાસનું નામ':'Member નું નામ');$('mlab').textContent=T(t?'જેમ કે ગોવા 2027':'નામ');
+  $('mn').value=t?(R.trip&&!R.trip.d?R.trip.name:''):R[id]?.name||'';$('mdel').hidden=$('mpw').hidden=t;err($('md'),'');$('md').showModal()}
+$('gall').onclick=()=>{allLog=true;drawLog()};
+$('trip').onclick=()=>openName('trip');
+$('people').onclick=e=>{const b=e.target.closest('[data-m]');if(b)openName(b.dataset.m)};
+$('mf').onsubmit=async e=>{e.preventDefault();const n=$('mn').value.trim().replace(/\s+/g,' '),d=$('md');if(!n)return err(d,'નામ લખો.');
+  const t=editing==='trip';if(!t&&clash(n,editing))return err(d,'આ નામ પહેલેથી છે.');
+  const same=t?['trip']:Object.keys(C.canon).filter(i=>C.canon[i]===editing);
+  if(!t&&n===C.by[editing].name)return d.close();
+  const key=t?'':await need(editing,true);if(key===null)return;
+  const recs=same.map(i=>stamp({...(R[i]||{id:i,k:'t'}),d:undefined,name:n}));
+  if(await save(recs,t?{}:{[editing]:key},t?{}:Object.assign({},...recs.map(q=>logged(q.id,'name',R[q.id].name,n,q.id+'-'+q.t)))))d.close();else err(d,'Save થયું નહીં. ફરી પ્રયત્ન કરો.')};
+$('mpw').onclick=async()=>{const id=editing,m=C.by[id];if(!m.pw){await need(id);return}
+  if(await box('Password બદલો',T('{0} નો નવો password રાખવા પ્રવાસ સંભાળનારનો PIN જોઈશે.',m.name),{pin:1,pw:1,fresh:1},'Save કરો',async(p,w)=>{const key=lockOf(id,w);
+    try{await call({['keys/'+id]:key,reset:p+':'+uid()})}catch(e){return refused(e)?'PIN ખોટો છે.':'Internet જુઓ અને ફરી પ્રયત્ન કરો.'}
+    made[id]=key;for(const t of Object.keys(mine))if(mine[t].id===id)signIn(id,key)}))toast('Password બદલાઈ ગયો.')};
+$('mdel').onclick=async()=>{const used=C.act.some(r=>(r.k==='e'?[r.who,...r.for]:[r.from,r.to]).some(x=>C.canon[x]===editing));
+  if(used)return err($('md'),'આ member ખર્ચમાં જોડાયેલા છે. પહેલા એમના ખર્ચ બદલો અથવા delete કરો.');const key=await need(editing);if(key===null)return;$('md').close();const keys={[editing]:key};
+  const gone=Object.keys(C.canon).filter(i=>C.canon[i]===editing).map(i=>({...R[i]}));
+  save(gone.map(r=>stamp({...r,d:1})),keys).then(ok=>ok&&toast('Member delete થયા.',()=>save(gone.map(stamp),keys)))};
+
+/* PDF: each A4 page is drawn on a canvas (so Gujarati letters join correctly), then wrapped as a JPEG inside a PDF. */
+let pdf=null;
+const FONT='"Anek Gujarati","Anek Devanagari","Noto Sans Gujarati","Noto Sans Devanagari",sans-serif';
+async function makePdf(){
+  try{await Promise.race([Promise.all([400,600,800].map(w=>Promise.all([document.fonts.load(w+' 24px "Anek Gujarati"','અ₹1'),document.fonts.load(w+' 24px "Anek Devanagari"','अ')]))),new Promise(r=>setTimeout(r,3000))])}catch(e){}
+  const W=1240,H=1754,M=70,CW=W-2*M,pages=[];let c,x,y;
+  const font=(sz,w=400)=>x.font=w+' '+sz+'px '+FONT;
+  const page=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='middle';pages.push(c);y=M};
+  const chars=t=>window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('gu').segment(t)].map(g=>g.segment):[...t];
+  const wrap=(t,w)=>{const out=[];let line='';for(const word of String(t).split(' ')){const n=line?line+' '+word:word;
+      if(x.measureText(n).width<=w){line=n;continue}if(line)out.push(line);line='';
+      for(const ch of chars(word)){if(line&&x.measureText(line+ch).width>w){out.push(line);line=''}line+=ch}}
+    out.push(line);return out};
+  function table(title,cols,rows,foot){
+    const widths=cols.map(k=>k[1]*CW),LH=34;
+    const measure=(r,bold)=>{font(24,bold?600:400);const cells=r.map((v,i)=>wrap(v,widths[i]-24));return{cells,h:Math.max(...cells.map(a=>a.length))*LH+22}};
+    const paint=(m,bg,fg,bold,colour)=>{let X=M;font(24,bold?600:400);m.cells.forEach((lines,i)=>{const w=widths[i];x.fillStyle=bg;x.fillRect(X,y,w,m.h);x.strokeStyle='#8aa6b0';x.lineWidth=2;x.strokeRect(X,y,w,m.h);
+        x.fillStyle=colour&&colour[i]||fg;x.textAlign=cols[i][2]?'right':'left';lines.forEach((l,j)=>x.fillText(l,cols[i][2]?X+w-12:X+12,y+11+LH*j+LH/2));X+=w});y+=m.h};
+    const head=()=>paint(measure(cols.map(k=>T(k[0])),true),'#0a5f7d','#fff',true);
+    const heading=t=>{x.fillStyle='#14303b';x.textAlign='left';font(32,800);x.fillText(t,M,y+22);y+=56;head()};title=T(title);
+    if(y+200>H-M)page();heading(title);
+    rows.forEach((r,n)=>{const m=measure(r.v);if(y+m.h>H-M){page();heading(T('{0} (ચાલુ)',title))}paint(m,n%2?'#eaf5f8':'#fff','#14303b',false,r.c)});
+    if(foot){const m=measure(foot,true);if(y+m.h>H-M){page();head()}paint(m,'#ffe9a3','#14303b',true)}
+    y+=36}
+  page();
+  x.fillStyle='#0a5f7d';x.fillRect(M,y,CW,150);x.fillStyle='#fff';x.textAlign='left';
+  let size=52;font(size,800);const name=$('trip').textContent;while(size>26&&x.measureText(name).width>CW-60)font(--size,800);
+  x.fillText(name,M+30,y+55);font(28,600);x.fillText(T('કુલ ખર્ચ')+' '+rs(C.total)+'  ·  '+T('{0} members · {1} ખર્ચ',C.M.length,C.act.filter(q=>q.k==='e').length)+'  ·  '+day(today())+' '+today().slice(0,4),M+30,y+112);y+=186;
+  const red='#b8320f',blue='#0a5f7d';
+  table('કોણે કેટલા આપ્યા',[['નામ',.34],['આપ્યા',.2,1],['ભાગે આવ્યા',.2,1],['બાકી',.26,1]],
+    C.M.map(m=>({v:[m.name,rs(m.paid),rs(m.share),m.bal>0?T('લેવાના {0}',rs(m.bal)):m.bal<0?T('આપવાના {0}',rs(-m.bal)):T('સરખો')],c:{3:m.bal>0?blue:m.bal<0?red:null}})),
+    [T('કુલ'),rs(C.M.reduce((a,m)=>a+m.paid,0)),rs(C.M.reduce((a,m)=>a+m.share,0)),'']);
+  table('કોને કેટલા આપવાના',[['આપનાર',.37],['લેનાર',.37],['રકમ',.26,1]],
+    C.S.length?C.S.map(q=>({v:[nm(q.from),nm(q.to),rs(q.amt)]})):[{v:[T('બધાનો હિસાબ સરખો છે'),'','']}]);
+  const act=[...C.act].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.t-b.t);
+  if(act.length)table('બધો ખર્ચ',[['તારીખ',.12],['વિગત',.25],['કોણે આપ્યા',.18],['કોના વચ્ચે',.28],['રકમ',.17,1]],
+    act.map(r=>({v:r.k==='e'?[day(r.date),r.note||T('ખર્ચ'),nm(r.who),new Set(r.for.map(i=>C.canon[i])).size===C.M.length?T('બધા'):[...new Set(r.for.map(nm))].join(', '),rs(r.amt)]
+      :[day(r.date),T('હિસાબ ચૂકવ્યો'),nm(r.from),nm(r.to),rs(r.amt)]})),['',T('કુલ ખર્ચ'),'','',rs(C.total)]);
+  pages.forEach((p,i)=>{const g=p.getContext('2d');g.fillStyle='#4c6670';g.font='20px '+FONT;g.textAlign='center';g.fillText((i+1)+' / '+pages.length,W/2,H-34)});
+  const file=name.replace(/[^\p{L}\p{M}\p{N} _-]/gu,'').trim()||'Trip';
+  return new File([toPdf(pages)],file+' hisab.pdf',{type:'application/pdf'})}
+function toPdf(pages){
+  const enc=new TextEncoder(),parts=[],at=[];let len=0;
+  const add=v=>{const b=typeof v==='string'?enc.encode(v):v;parts.push(b);len+=b.length};
+  const obj=(n,dict,data)=>{at[n]=len;add(n+' 0 obj\n'+dict+'\n');if(data){add('stream\n');add(data);add('\nendstream\n')}add('endobj\n')};
+  add('%PDF-1.4\n');
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+  obj(2,'<</Type/Pages/Count '+pages.length+'/Kids['+pages.map((p,i)=>(3+i*3)+' 0 R').join(' ')+']>>');
+  pages.forEach((p,i)=>{const n=3+i*3,jpg=Uint8Array.from(atob(p.toDataURL('image/jpeg',.92).split(',')[1]),ch=>ch.charCodeAt(0)),draw='q 595 0 0 842 0 0 cm /I Do Q';
+    obj(n,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I '+(n+2)+' 0 R>>>>/Contents '+(n+1)+' 0 R>>');
+    obj(n+1,'<</Length '+draw.length+'>>',draw);
+    obj(n+2,'<</Type/XObject/Subtype/Image/Width '+p.width+'/Height '+p.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>',jpg)});
+  const x=len,count=3+pages.length*3;
+  add('xref\n0 '+count+'\n0000000000 65535 f \n');for(let n=1;n<count;n++)add(String(at[n]).padStart(10,'0')+' 00000 n \n');
+  add('trailer\n<</Size '+count+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');
+  return new Blob(parts,{type:'application/pdf'})}
+function savePdf(){const a=document.createElement('a');a.href=URL.createObjectURL(pdf);a.download=pdf.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);$('sd').close();toast('PDF Downloads માં જુઓ. WhatsApp માં Document તરીકે જોડો.')}
+$('psave').onclick=savePdf;
+$('pshare').onclick=async()=>{if(!navigator.canShare||!navigator.canShare({files:[pdf]}))return savePdf();
+  try{await navigator.share({files:[pdf]})}catch(e){if(e.name!=='AbortError')savePdf()}};
+
+$('send').onclick=async()=>{if(!C.M.length)return toast('પહેલા members ઉમેરો.');
+  const t='*'+$('trip').textContent+'*\n'+T('કુલ ખર્ચ')+' '+rs(C.total)+'\n'+C.M.map(m=>T('{0}: {1} આપ્યા',m.name,rs(m.paid))).join('\n')+(C.S.length?'\n\n'+C.S.map(s=>nm(s.from)+' → '+nm(s.to)+': '+rs(s.amt)).join('\n'):'');
+  $('stext').value=t;pdf=null;$('pshare').disabled=$('psave').disabled=true;makePdf().then(f=>{pdf=f;$('pshare').disabled=$('psave').disabled=false},()=>toast('PDF બની નહીં. ફરી પ્રયત્ન કરો.'));const u='https://wa.me/?text='+encodeURIComponent(t);$('wa').hidden=u.length>12000;$('wa').href=u;$('sd').showModal()};
+$('copy').onclick=async()=>{const t=$('stext');try{await navigator.clipboard.writeText(t.value)}catch(e){t.focus();t.select();if(!document.execCommand('copy'))return toast('ઉપરનું લખાણ select છે, એને copy કરો.')}$('sd').close();toast('Copy થઈ ગયું. WhatsApp માં paste કરો.')};
+function open_(id){D.cur=id;R=D.trips[id].R;filter='';editing=null;$('toast').hidden=true;keep();draw();scrollTo(0,0)}
+$('fresh').onclick=()=>{$('nname').value='';$('nsame').checked=false;err($('nd'),'');$('nd').showModal();$('nname').focus()};
+$('nf').onsubmit=async e=>{e.preventDefault();const n=$('nname').value.trim().replace(/\s+/g,' '),d=$('nd');if(!n)return err(d,'પ્રવાસનું નામ લખો.');
+  if(!ready)return err(d,'હજી જોડાઈ રહ્યું છે. થોડી વારમાં ફરી પ્રયત્ન કરો.');
+  const now=Date.now(),id=uid(),recs={trip:{id:'trip',k:'t',name:n,t:now}},body={['t/'+id+'/at']:now};
+  if($('nsame').checked)for(const m of C.M)if(R[m.id]&&!R[m.id].d)recs[m.id]={...R[m.id],t:now}
+  for(const r of Object.values(recs))body[at(id)+'/'+r.id]=r;
+  const b=e.submitter;if(b)b.disabled=true;
+  try{await call(body);D.trips[id]=D.trips[id]||{at:now,R:recs};d.close();open_(id);toast('નવો પ્રવાસ તૈયાર છે.')}
+  catch(x){err(d,refused(x)?'Google Sheet એ ના પાડી. Page refresh કરીને ફરી પ્રયત્ન કરો.':'Internet જુઓ અને ફરી પ્રયત્ન કરો.')}
+  finally{if(b)b.disabled=false}};
+$('trips').onclick=e=>{const t=e.target.closest('[data-t]'),x=e.target.closest('[data-del]');
+  if(t)open_(t.dataset.t);
+  if(x){doomed=x.dataset.del;$('xtext').textContent=T('“{0}” ના members અને બધો ખર્ચ બધાના ફોનમાંથી કાયમ માટે delete થશે.',tripName(D.trips[doomed].R));$('xpin').value='';err($('xd'),'');$('xd').showModal();$('xpin').focus()}};
+$('xf').onsubmit=async e=>{e.preventDefault();const d=$('xd'),pin=$('xpin').value.trim(),b=e.submitter;if(!pin)return err(d,'PIN લખો.');
+  if(b)b.disabled=true;
+  // The Sheet's code checks the PIN.
+  try{await call({...(doomed==='main'?{items:null,log:null}:{['t/'+doomed]:null}),reset:pin+':'+uid()});d.close();gone=doomed;toast('પ્રવાસ delete થયો.')}
+  catch(x){err(d,refused(x)?'PIN ખોટો છે. કંઈ delete થયું નથી.':'Internet જુઓ અને ફરી પ્રયત્ન કરો.')}
+  finally{if(b)b.disabled=false;$('xpin').value=''}};
+
+const read=recs=>{const o={};for(const r of Object.values(recs||{}).map(clean))if(r&&newer(r,o[r.id]))o[r.id]=r;return o};
+/* first: the records of the first trip. rest: all other trips. */
+let gone='',first=null,rest=null;let logs=null;const state={a:'wait'};
+const readLog=o=>Object.values(o||{}).filter(x=>x&&typeof x.from==='string'&&typeof x.to==='string'&&Number.isSafeInteger(x.at)).map(x=>({a:x.a==='name'?'name':'pay',from:x.from.slice(0,40),to:x.to.slice(0,40),at:x.at})).sort((x,y)=>y.at-x.at);
+function told(){const v=Object.values(state);
+  note(v.includes('off')?'Internet નથી. છેલ્લે જોયેલો હિસાબ દેખાય છે, નવો ખર્ચ હમણાં save નહીં થાય.':v.includes('no')?'આ link થી હિસાબ ખૂલ્યો નહીં. Group ની આખી link ફરી ખોલો.':v.includes('wait')?'જોડાઈ રહ્યું છે…':'')}
+function merge(){
+  if(!first||!rest&&state.b!=='no')return;
+  const trips={},a=read(first);
+  for(const [id,t] of Object.entries(rest||{}))if(ID.test(id)&&id!=='main'&&t&&typeof t==='object'){const q=read(t.items);if(Object.keys(q).length)trips[id]={at:+t.at||Math.min(...Object.values(q).map(r=>r.t)),R:q,log:readLog(t.log)}}
+  const n=Object.keys(a).length;if(n||!Object.keys(trips).length)trips.main={at:n?Math.min(...Object.values(a).map(r=>r.t)):Date.now(),R:a,log:readLog(logs)};
+  const was=D.cur;D.trips=trips;ready=true;
+  if(!trips[was]){D.cur=Object.entries(trips).sort((x,y)=>y[1].at-x[1].at)[0][0];filter='';
+    if(was){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(was!==gone)toast('આ પ્રવાસ delete થઈ ગયો છે.')}}
+  R=trips[D.cur].R;keep();draw()}
+/* A Sheet cannot push, so the page asks every few seconds while it is in view. An unchanged Sheet answers in a word. */
+let timer,busy=false;
+async function poll(){if(busy)return;busy=true;clearTimeout(timer);
+  if(!document.hidden){try{const r=await ask();state.a=r.ok?'ok':'off';take(r)}catch(e){state.a=e.message==='other'||e instanceof SyntaxError?'no':'off'}told()}
+  busy=false;timer=setTimeout(poll,7000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+function speak(v){lang=v;document.documentElement.lang=v;document.title=T('પ્રવાસનો ખર્ચ');fixed.forEach(f=>f());$('lang').value=v;$('toast').hidden=true;note(said);draw()}
+const copy=async(text,box)=>{try{await navigator.clipboard.writeText(text);return true}catch(e){box.hidden=false;box.value=text;box.focus();box.select();return document.execCommand('copy')}};
+$('gcopy').onclick=async()=>{if(await copy($('glink').value,$('glink')))toast('Link copy થઈ. Group માં paste કરો.')};
+let source='';const getSource=async()=>source=source||await(await fetch('Code.gs?v=d1.0')).text();
+$('scode').onclick=async()=>{try{await getSource()}catch(e){return toast('Internet જુઓ અને ફરી પ્રયત્ન કરો.')}
+  toast(await copy(source,$('sbox'))?'Code copy થયું. હવે Apps Script માં paste કરો.':'Copy થયું નહીં. નીચેનું લખાણ select કરીને copy કરો.')};
+$('sf').onsubmit=async e=>{e.preventDefault();const d=$('sf'),raw=$('surl').value.trim(),pin=$('spin').value.trim(),b=$('sgo');
+  const id=raw.startsWith('https://script.google.com/')&&raw.match(/\/s\/([\w-]{30,120})\/exec/)?.[1];
+  if(!id)return err(d,'Web app URL બરાબર નથી. એ https://script.google.com થી શરૂ થાય અને /exec થી પૂરી થાય.');
+  err(d,'');b.disabled=true;
+  try{let r=await ask(null,HOST+id+'/exec');
+    if(!r.pin){if(pin.length<6)return err(d,'PIN ઓછામાં ઓછા 6 અક્ષરનો રાખો.');r=await ask({setup:pin},HOST+id+'/exec');if(!r.ok&&r.error!=='taken')throw 0}
+    location.hash=id}
+  catch(x){err(d,'Sheet સાથે જોડાયું નહીં. Deploy માં Who has access: Anyone છે અને મંજૂરી આપી છે એ તપાસો.')}
+  finally{b.disabled=false}};
+$('lang').onchange=e=>{speak(e.target.value);try{localStorage.setItem('trip-expense-drive-lang',lang)}catch(x){}};
+function load(){
+  try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)for(const [id,t] of Object.entries(o.trips))if(ID.test(id))D.trips[id]={at:+t.at||0,R:read(t.R),log:readLog(t.log)};if(o&&D.trips[o.cur])D.cur=o.cur}catch(e){D.trips={}}
+  if(D.cur)R=D.trips[D.cur].R;
+  let v='';try{v=localStorage.getItem('trip-expense-drive-lang')}catch(e){}
+  told();speak(['gu','hi','en'].includes(v)?v:'gu');
+  if(!code){note('');document.body.classList.add('new');return}
+  const link=location.origin+location.pathname+'#'+code;$('glink').value=link;$('gwa').href='https://wa.me/?text='+encodeURIComponent(link);
+  poll()}
+$('bak').onclick=()=>{if(!D.cur)return toast('હજી જોડાઈ રહ્યું છે. થોડી વારમાં ફરી પ્રયત્ન કરો.');const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='Trip-Kharch-backup-'+today()+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast('Backup Downloads માં જુઓ.')};
+$('res').onclick=()=>$('rfile').click();
+$('rfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(!ready)return toast('હજી જોડાઈ રહ્યું છે. થોડી વારમાં ફરી પ્રયત્ન કરો.');
+  let got;try{const o=JSON.parse(await f.text());got=Object.entries(o.trips).filter(([id])=>ID.test(id)).map(([id,t])=>[id,+t.at||Date.now(),read(t.R)]).filter(g=>Object.keys(g[2]).length);if(!got.length)throw 0}
+  catch(x){return toast('આ file Trip Kharch નું backup નથી.')}
+  const body={};let go='';
+  for(const [from,when,recs] of got){
+    // The same trip may be here under another id: its members and expenses keep their own ids.
+    const id=D.trips[from]?from:Object.keys(D.trips).find(i=>{const h=D.trips[i].R,q=Object.values(recs),x=q.filter(z=>z.k==='e'||z.k==='p');
+      return x.length?x.some(z=>h[z.id]):q.some(z=>z.k==='m'&&h[z.id])&&tripName(h)===tripName(recs)})||from,have=D.trips[id]?.R||{};
+    if(!D.trips[id]&&id!=='main')body['t/'+id+'/at']=when;
+    for(const q of Object.values(recs))if(newer(q,have[q.id]))body[at(id)+'/'+q.id]=q;
+    go=go||id}
+  if(!Object.keys(body).length)return toast('Backup પાછું આવી ગયું.');
+  if(await box('Backup પાછું લાવો',T('Backup પાછું લાવવા પ્રવાસ સંભાળનારનો PIN જોઈશે.'),{pin:1},'Backup પાછું લાવો',async pin=>{
+    try{await call({...body,reset:pin+':'+uid()})}catch(x){return refused(x)?'PIN ખોટો છે.':'Internet જુઓ અને ફરી પ્રયત્ન કરો.'}}))toast('Backup પાછું આવી ગયું.')};
+try{mine=JSON.parse(localStorage.getItem(KEY+'-me')||'{}')||{}}catch(e){}
+load();
+if(!code)getSource().catch(()=>{});
+}
+</script></body></html>
